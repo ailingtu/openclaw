@@ -1,0 +1,27 @@
+{
+  "customers": {
+    "haymaker": {
+      "name": "haymaker",
+      "host": "203.0.113.10",
+      "domain": "haymaker.example.com",
+      "sshUser": "admin",
+      "sshKey": "./pem/haymaker-aws.pem",
+      "image": "ghcr.io/openclaw/openclaw:latest",
+      "remoteAppDir": "/opt/openclaw",
+      "stateDir": "/opt/openclaw/state",
+      "hostPort": 18810,
+      "containerName": "haymaker-openclaw-gateway",
+      "nginxNetwork": "ailingtu-api_linktok-network",
+      "gatewayAuthMode": "password",
+      "gatewayPassword": "<store only in deploy/customers.local.json>",
+      "env": {
+        "DEEPSEEK_API_KEY": "<store only in deploy/customers.local.json>",
+        "LINGTU_AI_API_KEY": "<store only in deploy/customers.local.json>"
+      },
+      "allowedOrigins": [
+        "http://haymaker.example.com",
+        "https://haymaker.example.com"
+      ]
+    }
+  }
+}

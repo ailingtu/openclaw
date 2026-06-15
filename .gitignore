@@ -269,3 +269,8 @@ extensions/diffs-language-pack/assets/viewer-runtime.js
 /.opengrep-out/
 /.crabbox-artifacts
 .comux*
+
+# Local customer deployment secrets
+/pem/
+/deploy/customers.local.json
+/deploy/customers.*.local.json
