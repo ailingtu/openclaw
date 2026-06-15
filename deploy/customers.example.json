@@ -1,0 +1,15 @@
+{
+  "customers": {
+    "zhang": {
+      "name": "Customer Zhang",
+      "host": "203.0.113.10",
+      "domain": "zhang.example.com",
+      "sshUser": "ubuntu",
+      "sshKey": "~/.ssh/openclaw-customers/zhang.pem",
+      "image": "ghcr.io/openclaw/openclaw:latest",
+      "remoteAppDir": "/opt/openclaw",
+      "hostPort": 18789,
+      "stateDir": "/opt/openclaw/state"
+    }
+  }
+}

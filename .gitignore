@@ -4,6 +4,8 @@ node_modules
 docker-compose.override.yml
 docker-compose.extra.yml
 docker-compose.sandbox.yml
+deploy/customers.local.json
+deploy/customers.*.local.json
 dist
 dist-runtime/
 dist-sea/
