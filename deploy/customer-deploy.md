@@ -22,7 +22,7 @@ Important fields:
 - `nginxNetwork`: Docker network used by the existing Nginx reverse proxy, when applicable.
 - `gatewayAuthMode`: `password` or `token`.
 - `gatewayPassword` / `gatewayToken`: local-only secret used to create `/opt/openclaw/gateway.env`.
-- `env`: customer-specific environment variables written to `/opt/openclaw/gateway.env`, such as `DEEPSEEK_API_KEY` and `LINGTU_AI_API_KEY`.
+- `env`: customer-specific environment variables written to `/opt/openclaw/gateway.env`, such as `DEEPSEEK_API_KEY` and `LINGTU_API_KEY`.
 - `allowedOrigins`: exact Control UI browser origins.
 
 ## Check
@@ -43,7 +43,7 @@ Put customer-specific provider keys in `deploy/customers.local.json` under `env`
 {
   "env": {
     "DEEPSEEK_API_KEY": "real value here",
-    "LINGTU_AI_API_KEY": "real value here"
+    "LINGTU_API_KEY": "real value here"
   }
 }
 ```
