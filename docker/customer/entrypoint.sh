@@ -34,6 +34,11 @@ if [ ! -f "$INIT_MARKER" ]; then
   node /app/dist/index.js plugins disable openai 2>/dev/null || true
   node /app/dist/index.js models fallbacks add deepseek/deepseek-v4-pro 2>/dev/null || true
 
+  if [ -n "${FEISHU_APP_ID:-}" ] && [ -n "${FEISHU_APP_SECRET:-}" ]; then
+    printf '%s\n' "$FEISHU_APP_ID" "$FEISHU_APP_SECRET" | \
+      node /app/dist/index.js channels add --channel feishu 2>/dev/null || true
+  fi
+
   touch "$INIT_MARKER"
 fi
 
