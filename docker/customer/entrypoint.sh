@@ -31,6 +31,9 @@ if [ ! -f "$INIT_MARKER" ]; then
     { "path": "agents.defaults.model.primary", "value": "deepseek/deepseek-v4-flash" }
   ]'
 
+  node /app/dist/index.js plugins disable openai 2>/dev/null || true
+  node /app/dist/index.js models fallbacks add deepseek/deepseek-v4-pro 2>/dev/null || true
+
   touch "$INIT_MARKER"
 fi
 
