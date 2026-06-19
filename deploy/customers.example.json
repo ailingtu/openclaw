@@ -15,7 +15,6 @@
       "gatewayAuthMode": "password",
       "gatewayPassword": "<store only in deploy/customers.local.json>",
       "env": {
-        "DEEPSEEK_API_KEY": "<store only in deploy/customers.local.json>",
         "LINGTU_API_KEY": "<store only in deploy/customers.local.json>"
       },
       "allowedOrigins": [

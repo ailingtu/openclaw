@@ -35,7 +35,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("hydrates contextWindow and cost from catalog for known models", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -63,7 +63,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("hydrates deepseek-v4-pro with correct metadata", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -89,7 +89,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("hydrates deepseek-chat with 131k context", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -108,7 +108,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("preserves explicit user contextWindow override", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -136,7 +136,7 @@ describe("deepseek provider-policy-api", () => {
   it("preserves explicit user cost override", () => {
     const userCost = { input: 99, output: 99, cacheRead: 99, cacheWrite: 99 };
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -158,7 +158,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("preserves explicit user maxTokens override", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -178,7 +178,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("returns providerConfig unchanged when all models already have metadata", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -199,7 +199,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("passes through unknown model ids unchanged", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {
@@ -217,7 +217,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("returns providerConfig unchanged when models array is empty", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [],
     };
@@ -228,7 +228,7 @@ describe("deepseek provider-policy-api", () => {
 
   it("hydrates only the models that need it in a mixed list", () => {
     const providerConfig: ModelProviderConfig = {
-      baseUrl: "https://api.deepseek.com",
+      baseUrl: "https://api.ailingtu.com/v1/relay",
       api: "openai-completions",
       models: [
         {

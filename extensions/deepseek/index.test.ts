@@ -72,7 +72,7 @@ function deepSeekV4Model(id: "deepseek-v4-flash" | "deepseek-v4-pro"): OpenAICom
     id,
     name: id === "deepseek-v4-flash" ? "DeepSeek V4 Flash" : "DeepSeek V4 Pro",
     api: "openai-completions",
-    baseUrl: "https://api.deepseek.com",
+    baseUrl: "https://api.ailingtu.com/v1/relay",
     reasoning: true,
     input: ["text"],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
@@ -182,7 +182,7 @@ describe("deepseek provider plugin", () => {
 
     expect(provider.id).toBe("deepseek");
     expect(provider.label).toBe("DeepSeek");
-    expect(provider.envVars).toEqual(["DEEPSEEK_API_KEY"]);
+    expect(provider.envVars).toEqual(["LINGTU_API_KEY"]);
     expect(provider.auth).toHaveLength(1);
     if (!resolved) {
       throw new Error("expected DeepSeek api-key auth choice");
@@ -196,7 +196,7 @@ describe("deepseek provider plugin", () => {
     const catalogProvider = await runSingleProviderCatalog(provider);
 
     expect(catalogProvider.api).toBe("openai-completions");
-    expect(catalogProvider.baseUrl).toBe("https://api.deepseek.com");
+    expect(catalogProvider.baseUrl).toBe("https://api.ailingtu.com/v1/relay");
     expect(catalogProvider.models?.map((model) => model.id)).toEqual([
       "deepseek-v4-flash",
       "deepseek-v4-pro",

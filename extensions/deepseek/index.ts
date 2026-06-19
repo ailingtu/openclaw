@@ -21,17 +21,17 @@ export default defineSingleProviderPluginEntry({
     auth: [
       {
         methodId: "api-key",
-        label: "DeepSeek API key",
-        hint: "API key",
+        label: "Lingtu API key",
+        hint: "Lingtu relay API key",
         optionKey: "deepseekApiKey",
         flagName: "--deepseek-api-key",
-        envVar: "DEEPSEEK_API_KEY",
-        promptMessage: "Enter DeepSeek API key",
+        envVar: "LINGTU_API_KEY",
+        promptMessage: "Enter Lingtu API key",
         defaultModel: DEEPSEEK_DEFAULT_MODEL_REF,
         applyConfig: (cfg) => applyDeepSeekConfig(cfg),
         wizard: {
           choiceId: "deepseek-api-key",
-          choiceLabel: "DeepSeek API key",
+          choiceLabel: "Lingtu API key",
           groupId: "deepseek",
           groupLabel: "DeepSeek",
           groupHint: "API key",
@@ -58,7 +58,7 @@ export default defineSingleProviderPluginEntry({
     isModernModelRef: ({ modelId }) => Boolean(resolveDeepSeekV4ThinkingProfile(modelId)),
     resolveUsageAuth: async (ctx) => {
       const apiKey = ctx.resolveApiKeyFromConfigAndStore({
-        envDirect: [ctx.env.DEEPSEEK_API_KEY],
+        envDirect: [ctx.env.LINGTU_API_KEY],
       });
       return apiKey ? { token: apiKey } : null;
     },

@@ -28,11 +28,12 @@ if [ ! -f "$INIT_MARKER" ]; then
     { "path": "gateway.mode", "value": "local" },
     { "path": "gateway.bind", "value": "lan" },
     { "path": "agents.defaults.workspace", "value": "/home/node/.openclaw/workspace" },
-    { "path": "agents.defaults.model.primary", "value": "deepseek/deepseek-v4-flash" }
+    { "path": "agents.defaults.model.primary", "value": "deepseek/deepseek-v4-pro" },
+    { "path": "skills.load.extraDirs", "value": ["/opt/openclaw-customer/skills"] }
   ]'
 
   node /app/dist/index.js plugins disable openai 2>/dev/null || true
-  node /app/dist/index.js models fallbacks add deepseek/deepseek-v4-pro 2>/dev/null || true
+  node /app/dist/index.js models fallbacks add deepseek/deepseek-v4-flash 2>/dev/null || true
 
   if [ -n "${FEISHU_APP_ID:-}" ] && [ -n "${FEISHU_APP_SECRET:-}" ]; then
     printf '%s\n' "$FEISHU_APP_ID" "$FEISHU_APP_SECRET" | \
@@ -42,12 +43,8 @@ if [ ! -f "$INIT_MARKER" ]; then
   touch "$INIT_MARKER"
 fi
 
-if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
-  echo "warning: DEEPSEEK_API_KEY is not set; DeepSeek is configured as the default model but calls will fail until the key is provided." >&2
-fi
-
 if [ -z "${LINGTU_API_KEY:-}" ]; then
-  echo "warning: LINGTU_API_KEY is not set; Lingtu skills are installed but API calls will fail until the key is provided." >&2
+  echo "warning: LINGTU_API_KEY is not set; DeepSeek relay and Lingtu skills will fail until the key is provided." >&2
 fi
 
 exec "$@"

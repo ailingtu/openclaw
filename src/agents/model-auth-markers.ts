@@ -47,6 +47,7 @@ let knownNonSecretApiKeyMarkersCache: string[] | undefined;
 const LEGACY_ENV_API_KEY_MARKERS = [
   "GOOGLE_API_KEY",
   "DEEPSEEK_API_KEY",
+  "LINGTU_API_KEY",
   "PERPLEXITY_API_KEY",
   "FIREWORKS_API_KEY",
   "NOVITA_API_KEY",

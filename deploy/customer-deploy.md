@@ -22,7 +22,7 @@ Important fields:
 - `nginxNetwork`: Docker network used by the existing Nginx reverse proxy, when applicable.
 - `gatewayAuthMode`: `password` or `token`.
 - `gatewayPassword` / `gatewayToken`: local-only secret used to create `/opt/openclaw/gateway.env`.
-- `env`: customer-specific environment variables written to `/opt/openclaw/gateway.env`, such as `DEEPSEEK_API_KEY` and `LINGTU_API_KEY`.
+- `env`: customer-specific environment variables written to `/opt/openclaw/gateway.env`, such as `LINGTU_API_KEY`.
 - `allowedOrigins`: exact Control UI browser origins.
 
 ## Check
@@ -42,7 +42,6 @@ Put customer-specific provider keys in `deploy/customers.local.json` under `env`
 ```json
 {
   "env": {
-    "DEEPSEEK_API_KEY": "real value here",
     "LINGTU_API_KEY": "real value here"
   }
 }
@@ -52,8 +51,8 @@ The deploy command writes these values into `/opt/openclaw/gateway.env` on the c
 
 After deploying, configure the customer Gateway models from inside the container. For DeepSeek, use provider id `deepseek` and model refs:
 
-- `deepseek/deepseek-v4-flash`
 - `deepseek/deepseek-v4-pro`
+- `deepseek/deepseek-v4-flash`
 
 Keep actual keys only in ignored local files. The CLI rejects common placeholder values such as `<store only in deploy/customers.local.json>`, `TODO`, or `CHANGE_ME`.
 

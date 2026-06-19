@@ -8,12 +8,12 @@ read_when:
 
 [DeepSeek](https://www.deepseek.com) provides powerful AI models with an OpenAI-compatible API.
 
-| Property | Value                      |
-| -------- | -------------------------- |
-| Provider | `deepseek`                 |
-| Auth     | `DEEPSEEK_API_KEY`         |
-| API      | OpenAI-compatible          |
-| Base URL | `https://api.deepseek.com` |
+| Property | Value                               |
+| -------- | ----------------------------------- |
+| Provider | `deepseek`                          |
+| Auth     | `LINGTU_API_KEY`                    |
+| API      | OpenAI-compatible                   |
+| Base URL | `https://api.ailingtu.com/v1/relay` |
 
 ## Install plugin
 
@@ -61,7 +61,7 @@ openclaw gateway restart
     openclaw onboard --non-interactive \
       --mode local \
       --auth-choice deepseek-api-key \
-      --deepseek-api-key "$DEEPSEEK_API_KEY" \
+      --deepseek-api-key "$LINGTU_API_KEY" \
       --skip-health \
       --accept-risk
     ```
@@ -70,7 +70,7 @@ openclaw gateway restart
 </AccordionGroup>
 
 <Warning>
-If the Gateway runs as a daemon (launchd/systemd), make sure `DEEPSEEK_API_KEY`
+If the Gateway runs as a daemon (launchd/systemd), make sure `LINGTU_API_KEY`
 is available to that process (for example, in `~/.openclaw/.env` or via
 `env.shellEnv`).
 </Warning>
@@ -134,7 +134,7 @@ follow-up turns preserve the replay payload DeepSeek requires.
 
 ```json5
 {
-  env: { DEEPSEEK_API_KEY: "sk-..." },
+  env: { LINGTU_API_KEY: "sk-..." },
   agents: {
     defaults: {
       model: { primary: "deepseek/deepseek-v4-flash" },
