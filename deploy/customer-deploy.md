@@ -23,6 +23,7 @@ Important fields:
 - `gatewayAuthMode`: `password` or `token`.
 - `gatewayPassword` / `gatewayToken`: local-only secret used to create `/opt/openclaw/gateway.env`.
 - `env`: customer-specific environment variables written to `/opt/openclaw/gateway.env`, such as `LINGTU_API_KEY`.
+- `configSet`: optional map of config paths to JSON values applied via `openclaw config set --strict-json` after the container starts. Use this to pin runtime config that must outlive container recreation, such as `models.providers.deepseek.baseUrl` for the Lingtu relay.
 - `allowedOrigins`: exact Control UI browser origins.
 
 ## Check
@@ -80,6 +81,7 @@ The deploy command:
 - recreates the container so env-file changes take effect
 - sets `gateway.auth.mode`
 - sets `gateway.controlUi.allowedOrigins`
+- applies each `configSet` entry via `openclaw config set --strict-json`
 - restarts the gateway and checks `/healthz`
 
 ## Common Fixes

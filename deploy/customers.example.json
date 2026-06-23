@@ -17,6 +17,9 @@
       "env": {
         "LINGTU_API_KEY": "<store only in deploy/customers.local.json>"
       },
+      "configSet": {
+        "models.providers.deepseek.baseUrl": "https://api.ailingtu.com/v1/relay"
+      },
       "allowedOrigins": [
         "http://haymaker.example.com",
         "https://haymaker.example.com"

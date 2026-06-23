@@ -9,7 +9,7 @@ const userCandidates = ["admin", "ubuntu", "ec2-user", "debian", "root"];
 
 const usage = `Usage:
   pnpm customer:check <customer-key> [--config <path>]
-  pnpm customer:deploy <customer-key> [--apply] [--config <path>]
+  pnpm customer:deploy <customer-key> [--apply] [--skip-pull] [--config <path>]
 
 Examples:
   pnpm customer:check haymaker
@@ -36,6 +36,7 @@ if (!customerKey) {
 }
 
 const apply = args.includes("--apply");
+const skipPull = args.includes("--skip-pull");
 const configArgIndex = args.indexOf("--config");
 const configPath = configArgIndex === -1 ? defaultConfigPath : args[configArgIndex + 1];
 if (configArgIndex !== -1 && !configPath) {
@@ -52,14 +53,14 @@ if (command === "check") {
   process.exit(ok ? 0 : 1);
 }
 
-printDeployPreview(plan);
+printDeployPreview(plan, skipPull);
 if (!apply) {
   console.log("");
   console.log("Dry run only. Re-run with --apply to deploy.");
   process.exit(0);
 }
 
-const result = runRemote(plan, renderDeployScript(plan), {
+const result = runRemote(plan, renderDeployScript(plan, skipPull), {
   inherit: true,
 });
 process.exit(result.status ?? 1);
@@ -108,6 +109,7 @@ function buildPlan(key, customer) {
   const gatewayAuthMode = customer.gatewayAuthMode ?? "password";
   assertSafeNumber(hostPort, "hostPort");
   const extraEnv = normalizeExtraEnv(customer.env);
+  const configSet = normalizeConfigSet(customer.configSet);
 
   const domain = customer.domain;
   const allowedOrigins =
@@ -135,6 +137,7 @@ function buildPlan(key, customer) {
     gatewayPassword: customer.gatewayPassword,
     gatewayToken: customer.gatewayToken,
     extraEnv,
+    configSet,
     allowedOrigins,
   };
 }
@@ -155,12 +158,15 @@ function printPlan(plan) {
   if (extraEnvNames.length) {
     console.log(`Extra env: ${extraEnvNames.join(", ")}`);
   }
+  if (plan.configSet.length) {
+    console.log(`Config set: ${plan.configSet.map((entry) => entry.path).join(", ")}`);
+  }
   if (plan.nginxNetwork) {
     console.log(`Nginx network: ${plan.nginxNetwork}`);
   }
 }
 
-function printDeployPreview(plan) {
+function printDeployPreview(plan, skipPull) {
   console.log("");
   console.log("Deploy steps:");
   console.log("- verify SSH, sudo, Docker, and selected host port");
@@ -170,13 +176,20 @@ function printDeployPreview(plan) {
   if (Object.keys(plan.extraEnv).length) {
     console.log("- write configured customer env vars to gateway.env");
   }
-  console.log("- docker pull image");
+  if (skipPull) {
+    console.log("- skip docker pull (--skip-pull)");
+  } else {
+    console.log("- docker pull image");
+  }
   console.log("- remove and recreate the gateway container");
   if (plan.nginxNetwork) {
     console.log("- attach container to the configured Nginx Docker network");
   }
   if (plan.allowedOrigins.length) {
     console.log("- set gateway.controlUi.allowedOrigins");
+  }
+  for (const entry of plan.configSet) {
+    console.log(`- set ${entry.path}`);
   }
 }
 
@@ -288,7 +301,7 @@ function detectSshUser(plan) {
   return null;
 }
 
-function renderDeployScript(plan) {
+function renderDeployScript(plan, skipPull) {
   const envLines = [];
   if (plan.gatewayAuthMode === "password") {
     assertUsableSecret(
@@ -346,7 +359,9 @@ function renderDeployScript(plan) {
     ...envLines.map((line) => `printf '%s\\n' ${shellQuote(line)} >> "$tmp_env"`),
     `sudo install -m 600 -o root -g root "$tmp_env" ${shellQuote(`${plan.remoteAppDir}/gateway.env`)}`,
     `rm -f "$tmp_env"`,
-    `sudo docker pull ${shellQuote(plan.image)}`,
+    skipPull
+      ? `echo "Skipping docker pull (--skip-pull)"`
+      : `sudo docker pull ${shellQuote(plan.image)}`,
     `sudo docker stop ${shellQuote(plan.containerName)} >/dev/null 2>&1 || true`,
     `sudo docker rm ${shellQuote(plan.containerName)} >/dev/null 2>&1 || true`,
     dockerRun,
@@ -355,6 +370,10 @@ function renderDeployScript(plan) {
     plan.allowedOrigins.length
       ? `sudo docker exec ${shellQuote(plan.containerName)} node dist/index.js config set gateway.controlUi.allowedOrigins ${shellQuote(allowedOriginsJson)} --strict-json`
       : "",
+    ...plan.configSet.map(
+      (entry) =>
+        `sudo docker exec ${shellQuote(plan.containerName)} node dist/index.js config set ${shellQuote(entry.path)} ${shellQuote(entry.json)} --strict-json`,
+    ),
     `sudo docker restart ${shellQuote(plan.containerName)} >/dev/null`,
     "sleep 8",
     `curl --noproxy '*' -fsS http://127.0.0.1:${plan.hostPort}/healthz`,
@@ -466,6 +485,32 @@ function normalizeExtraEnv(value) {
     normalized[name] = rawValue;
   }
   return normalized;
+}
+
+function normalizeConfigSet(value) {
+  if (value === undefined) {
+    return [];
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    fail("Customer configSet must be an object of config paths to JSON values.");
+  }
+
+  const entries = [];
+  for (const [path, jsonValue] of Object.entries(value)) {
+    if (!/^[a-zA-Z][a-zA-Z0-9._-]*$/.test(path)) {
+      fail(`Invalid configSet path: ${path}`);
+    }
+    if (jsonValue === undefined) {
+      fail(`configSet ${path} value is undefined.`);
+    }
+    if (typeof jsonValue === "string" && isPlaceholderSecret(jsonValue)) {
+      fail(
+        `configSet ${path} still looks like a placeholder. Set the real value in deploy/customers.local.json.`,
+      );
+    }
+    entries.push({ path, json: JSON.stringify(jsonValue) });
+  }
+  return entries;
 }
 
 function assertUsableSecret(value, message) {
